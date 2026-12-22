@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>批次評估・跌倒偵測系統</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0f1417">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="/batch.css">
+<script type="module" src="/batch.js"></script>
+</head>
+<body>
+<div class="wrap bwrap">
+  <header>
+    <div class="brand">
+      <h1>批次評估<small>一次用多個模型跑完一整個資料夾的影片，匯出一份 CSV 給分析腳本</small></h1>
+    </div>
+    <div class="controls"><a class="back" href="/">回到跌倒偵測</a></div>
+  </header>
+
+  <section class="card">
+    <h2>1. 選影片</h2>
+    <div class="brow">
+      <label class="filebtn">選資料夾<input id="dirIn" type="file" webkitdirectory multiple></label>
+      <label class="filebtn">選影片檔<input id="filesIn" type="file" accept="video/*" multiple></label>
+      <span class="sub" id="fileSummary">還沒選影片</span>
+    </div>
+    <p class="sub">標註從路徑判斷：資料夾或檔名有 fall（跌倒）、adl／normal／non_fall（一般動作）。用抽樣腳本產生的資料夾會分好 fall 與 adl 兩個子資料夾。</p>
+    <ul class="blist" id="labelWarn" hidden></ul>
+  </section>
+
+  <section class="card">
+    <div class="card-head"><h2>2. 選模型</h2><span class="sub"><button type="button" class="small ghost" id="btnAll">全選</button> <button type="button" class="small ghost" id="btnNone">全不選</button></span></div>
+    <div class="models" id="models"></div>
+    <div class="brow">
+      <label class="selectbtn">場景設定<select id="sceneSel"><option value="home">居家</option><option value="site">工地</option></select></label>
+      <label class="selectbtn">每秒分析<select id="fpsSel"><option value="10">10 格</option><option value="15" selected>15 格</option><option value="30">30 格</option></select></label>
+      <label class="chk"><input type="checkbox" id="showChk" checked> 顯示畫面</label>
+    </div>
+    <p class="sub">判斷用「立即判定」：規則一成立就算偵測到跌倒，和首頁的影片評估相同。全畫面偵測，不套偵測範圍。每秒 15 格是首頁的預設值，頭部先著地需要 14 格以上。</p>
+  </section>
+
+  <section class="card">
+    <h2>3. 執行</h2>
+    <div class="brow">
+      <button type="button" class="primary" id="btnStart" disabled>開始</button>
+      <button type="button" id="btnPause" hidden>暫停</button>
+      <button type="button" id="btnCsv" disabled>匯出 CSV</button>
+      <button type="button" class="ghost" id="btnClear">清除結果</button>
+    </div>
+    <div class="bprog"><span id="progBar"></span></div>
+    <div class="sub mono" id="progText" role="status">—</div>
+    <p class="sub">結果會自動存在這台裝置的瀏覽器裡。中途關掉或重新整理也沒關係，重新選同一個資料夾再按開始，會跳過已經跑完的部分。跑的時候請讓這個分頁留在前景，電腦不要睡眠。</p>
+    <div class="stage bstage" id="stage">
+      <video id="video" muted playsinline preload="auto"></video>
+      <canvas id="canvas"></canvas>
+      <div class="fps" id="fps"></div>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="card-head"><h2>各模型結果</h2><span class="sub" id="rowCount"></span></div>
+    <div class="about-table"><table id="statTable">
+      <thead><tr><th>模型</th><th>完成</th><th>偵測率</th><th>誤報率</th><th>平均判定</th><th>每格</th><th>錯誤</th></tr></thead>
+      <tbody></tbody>
+    </table></div>
+    <p class="sub">偵測率＝跌倒影片中偵測到的比例；誤報率＝一般動作影片中被判定跌倒的比例。正式數字與圖表請用分析腳本產生。</p>
+  </section>
+
+  <footer>Python 腳本：<a href="/tools/sample_dataset.py" download>sample_dataset.py</a>（資料集抽樣）・<a href="/tools/analyze_batch.py" download>analyze_batch.py</a>（統計與畫圖），用法見 GitHub 專案的 tools/README.md。這是評估工具，影片只在你的瀏覽器裡處理，不會上傳。</footer>
+</div>
+</body>
+</html>

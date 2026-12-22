@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>跌倒偵測系統</title>
+<meta name="description" content="用鏡頭即時偵測多人跌倒：先小聲提醒、沒取消才大聲警報；舉手、站起來或有人協助可解除。可依工地或居家切換模型、自行圈選偵測範圍，並回放每次警報。影像不會上傳，全部在你的裝置上運算。">
+<meta name="theme-color" content="#0f1417">
+<meta name="color-scheme" content="dark">
+<meta property="og:type" content="website">
+<meta property="og:title" content="跌倒偵測系統">
+<meta property="og:description" content="即時多人跌倒偵測，兩段式警報、偵測範圍與事件回放，免安裝、影像不上傳。">
+<meta property="og:image" content="https://pose-detector-six.vercel.app/og.png">
+<meta property="og:url" content="https://pose-detector-six.vercel.app/">
+<link rel="canonical" href="https://pose-detector-six.vercel.app/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/icon-192.png">
+<link rel="manifest" href="/manifest-fall.webmanifest">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="preconnect" href="https://storage.googleapis.com" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/vision_bundle.mjs" crossorigin>
+<link rel="modulepreload" href="/fall-rules.js">
+<link rel="modulepreload" href="/fall-alarm.js">
+<link rel="modulepreload" href="/pose-models.js">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="/styles.css">
+<script type="module" src="/fall.js"></script>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand">
+      <h1>跌倒偵測系統<small>多人即時偵測・兩段式警報・影像只在你的裝置上運算</small></h1>
+    </div>
+    <div class="controls">
+      <label class="selectbtn">模型<select id="modelSel" aria-label="偵測模型"></select></label>
+      <button id="btnCam" type="button" class="primary">開啟鏡頭</button>
+      <button id="btnFlip" type="button" hidden title="切換前後鏡頭">切換鏡頭</button>
+      <label class="filebtn">載入影片／圖片<input id="fileIn" type="file" accept="video/*,image/*" multiple></label>
+      <button id="btnMirror" type="button" aria-pressed="true" title="左右鏡像顯示">鏡像</button>
+      <button id="btnSound" type="button" aria-pressed="true" title="警報音效">音效</button>
+      <button id="btnStop" type="button" hidden>停止</button>
+      <button id="btnFull" type="button" hidden aria-pressed="false" title="只放大畫面，適合展示或監看螢幕">全螢幕</button>
+      <button id="btnAbout" type="button" class="ghost">系統說明</button>
+    </div>
+  </header>
+
+  <main>
+    <div class="stage-wrap" id="stageWrap">
+      <div class="stage mirror" id="stage">
+        <video id="video" playsinline muted></video>
+        <img id="still" alt="" hidden>
+        <canvas id="canvas" aria-hidden="true"></canvas>
+        <div class="tags" id="tags" aria-hidden="true"></div>
+        <div class="zlayer" id="zoneLayer"></div>
+        <div class="fps" id="fps" aria-hidden="true"></div>
+        <div class="banner" id="banner" data-level="idle" hidden>
+          <div class="banner-body"><strong id="bannerText"></strong><span id="bannerSub"></span></div>
+          <button id="btnAck2" type="button" class="ack" hidden>已處理</button>
+        </div>
+        <div class="drawhint" id="drawHint" hidden>
+          <span id="drawHintText">在畫面上點出範圍的頂點</span>
+          <button id="btnDrawDone" type="button" class="small">完成</button>
+          <button id="btnDrawCancel" type="button" class="small ghost">取消</button>
+        </div>
+        <div class="empty" id="empty">
+          <strong>按「開啟鏡頭」開始監看</strong>
+          <ol class="steps">
+            <li><b>選場景</b>在右側「場地」選工地或居家，套用適合的模型與判斷設定</li>
+            <li><b>開啟鏡頭</b>鏡頭架高、拍到全身；也可以載入跌倒影片或照片測試</li>
+            <li><b>場地檢查</b>觀察 5 秒並實測速度，建議這台裝置要用的模型（建議做）</li>
+            <li><b>圈偵測範圍</b>排除床、休息區等地方，減少誤報（選用）</li>
+          </ol>
+          <span class="steps-short">建議把鏡頭架高，拍到全身。也可以載入跌倒影片或照片測試。</span>
+          <button id="btnDemoEmpty" type="button" class="demo-cta">沒有鏡頭？播放模擬示範</button>
+          <span id="status" role="status"></span>
+        </div>
+      </div>
+    </div>
+
+    <aside class="side">
+      <section class="card status-card" id="statusCard" data-level="idle">
+        <h2>目前狀態</h2>
+        <div class="now" id="now" aria-live="assertive">尚未開始</div>
+        <div class="countdown" id="countdown" hidden>
+          <div class="bar"><span id="countBar"></span></div>
+          <div class="sub" id="countText"></div>
+        </div>
+        <div class="sub" id="nowSub">畫面中 0 人</div>
+        <div class="sub" id="modelInfo"></div>
+        <div class="notice" id="slowWarn" hidden>
+          <span id="slowText"></span>
+          <span class="notice-actions"><button id="btnSlowSwitch" type="button" class="small"></button><button id="btnSlowDismiss" type="button" class="small ghost">先不要</button></span>
+        </div>
+        <button id="btnAck" type="button" class="ack" hidden>已處理，解除警報</button>
+      </section>
+      <section class="card" id="demoCard">
+        <div class="card-head"><h2>模擬示範</h2><span class="sub">不用鏡頭</span></div>
+        <p class="sub demo-note">用模擬骨架跑一次完整的判斷與警報，展示時說明系統怎麼運作。用目前的判斷設定，不寫進事件紀錄。</p>
+        <div class="demo-list" id="demoList"></div>
+        <div class="sub demo-result" id="demoResult" role="status"></div>
+      </section>
+      <section class="card" id="evalCard">
+        <div class="card-head"><h2>影片評估</h2><span class="sub" id="evalSummary">還沒有結果</span></div>
+        <p class="sub demo-note">按「載入影片／圖片」可一次選多支影片。每支影片逐格分析，規則一成立就判定跌倒、不等計時，播完停在最後一格。鏡頭監看仍用兩段式警報。要一次比較 9 種模型，用<a href="/batch">批次評估頁</a>。</p>
+        <ol class="eval-list" id="evalList"></ol>
+        <div class="ev-tools">
+          <button id="btnEvalCsv" type="button" class="small">匯出評估 CSV</button>
+          <button id="btnEvalClear" type="button" class="small ghost">清除</button>
+        </div>
+      </section>
+      <section class="card" id="siteCard">
+        <div class="card-head"><h2>場地</h2><span class="sub" id="siteMeta"></span></div>
+        <div class="site-row">
+          <select id="siteSel" aria-label="選擇場地"></select>
+          <button id="btnSiteNew" type="button" class="small">新增</button>
+          <button id="btnSiteRename" type="button" class="small ghost">改名</button>
+          <button id="btnSiteDelete" type="button" class="small ghost">刪除</button>
+        </div>
+        <div class="scene-row">
+          <span class="sub">場景預設</span>
+          <div class="seg" role="group" aria-label="場景預設" id="sceneSeg">
+            <button type="button" data-scene="site">工地</button>
+            <button type="button" data-scene="home">居家</button>
+          </div>
+        </div>
+        <div class="sub" id="sceneHint"></div>
+        <button id="btnCheck" type="button" class="wide">開始前場地檢查（約 10 秒）</button>
+        <div class="check" id="checkBox" hidden></div>
+      </section>
+      <section class="card" id="zoneCard">
+        <div class="card-head"><h2>偵測範圍</h2><span class="sub" id="zoneSummary">全畫面</span></div>
+        <div class="zone-actions">
+          <button id="btnZoneEdit" type="button" class="small">編輯範圍</button>
+          <button id="btnAddInclude" type="button" class="small" hidden>＋ 偵測區</button>
+          <button id="btnAddExclude" type="button" class="small" hidden>＋ 排除區</button>
+        </div>
+        <ul class="zonelist" id="zoneList"></ul>
+        <div class="sub" id="zoneHint">只判斷偵測區內的人；排除區（床、休息區）裡的人一律不判斷；沒畫就是全畫面。</div>
+      </section>
+      <section class="card">
+        <div class="card-head"><h2>判斷規則</h2><span class="sub" id="ruleSummary"></span></div>
+        <ul class="rulelist" id="ruleList"></ul>
+        <div class="sub">勾選要使用的規則，按「調整門檻」修改。每條規則下方是目前量到的數值，可以對照門檻來調。</div>
+      </section>
+      <section class="card" id="eventCard">
+        <div class="card-head"><h2>事件紀錄與統計</h2><span class="sub" id="storeNote"></span></div>
+        <div class="kv stats" id="stats"></div>
+        <div class="ev-tools">
+          <button id="btnMiss" type="button" class="small">記錄一次漏報</button>
+          <button id="btnCsv" type="button" class="small">匯出 CSV</button>
+          <button id="btnClearEv" type="button" class="small ghost">清除紀錄</button>
+        </div>
+        <ol class="log events" id="log"></ol>
+      </section>
+      <div class="side-label" id="advLabel">進階設定</div>
+      <details class="card tune" id="alarmTune">
+        <summary><h2>警報與解除</h2></summary>
+        <div class="sliders" id="alarmSettings"></div>
+      </details>
+      <details class="card tune" id="tune">
+        <summary><h2>判斷設定</h2></summary>
+        <div class="presets" id="presets" role="group" aria-label="快速設定"></div>
+        <div class="sliders" id="sliders"></div>
+        <button id="btnDefaults" type="button">判斷與警報設定恢復場景預設值</button>
+      </details>
+      <section class="card">
+        <h2>即時數據</h2>
+        <div class="kv" id="kv"><span>等待偵測</span><span></span></div>
+      </section>
+    </aside>
+  </main>
+
+  <footer>判斷規則參考 <a href="https://github.com/zhahoi/yolov8-pose-fall-detection" target="_blank" rel="noopener">zhahoi/yolov8-pose-fall-detection</a>，可切換 MediaPipe、MoveNet、YOLOv8、RTMO 模型在瀏覽器內執行。這是示範工具，不能取代醫療或照護用的警報設備。</footer>
+</div>
+
+<dialog id="siteDlg" class="dlg">
+  <form method="dialog">
+    <h2 id="siteDlgTitle">新增場地</h2>
+    <label class="field">名稱<input id="siteName" type="text" maxlength="20" required placeholder="例如：A 棟 3 樓、奶奶客廳"></label>
+    <fieldset class="field" id="siteSceneField">
+      <legend>場景</legend>
+      <label><input type="radio" name="siteScene" value="site"> 工地</label>
+      <label><input type="radio" name="siteScene" value="home" checked> 居家</label>
+    </fieldset>
+    <div class="dlg-actions">
+      <button value="cancel" formnovalidate type="submit" class="ghost">取消</button>
+      <button value="ok" type="submit" class="primary">確定</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="replayDlg" class="dlg replay">
+  <h2 class="rp-title"></h2>
+  <div class="rp-frame"><img alt="警報前後的畫面"><span class="rp-time"></span></div>
+  <div class="rp-controls">
+    <button type="button" class="rp-play small">播放</button>
+    <input type="range" min="0" max="0" value="0" aria-label="播放位置">
+  </div>
+  <div class="rp-controls">
+    <span class="sub">這次警報是：</span>
+    <button type="button" class="small label-true" data-label="true">真跌倒</button>
+    <button type="button" class="small label-false" data-label="false">誤報</button>
+    <button type="button" class="rp-close small ghost">關閉</button>
+  </div>
+</dialog>
+<dialog id="aboutDlg" class="dlg about" aria-labelledby="aboutTitle">
+  <div class="dlg-head"><h2 id="aboutTitle">系統說明</h2><button type="button" class="small ghost" id="btnAboutX" aria-label="關閉系統說明">✕</button></div>
+  <p class="lead">用一般鏡頭即時偵測畫面中每個人的姿勢，判斷是否跌倒，並用兩段式警報減少誤報。所有影像都在這台裝置的瀏覽器內運算，不會上傳。</p>
+
+  <h3>運作流程</h3>
+  <ol class="flow">
+    <li><b>影像輸入</b><span>鏡頭、影片或照片</span></li>
+    <li><b>姿勢估計</b><span>9 種模型可選，統一轉成 COCO 17 個關節</span></li>
+    <li><b>跌倒判斷</b><span>5 條關鍵點規則＋坐、蹲過濾，限定在偵測範圍內</span></li>
+    <li><b>兩段式警報</b><span>疑似跌倒 → 小聲提醒 → 大聲警報</span></li>
+    <li><b>事件紀錄</b><span>截圖、前後畫面回放、標記真假、統計</span></li>
+  </ol>
+
+  <h3>跌倒判斷規則</h3>
+  <ol class="about-list">
+    <li>肩膀不高於腳踝中點</li>
+    <li>肩膀低於膝蓋</li>
+    <li>身體外接框寬高比過大（只用頭、軀幹、腿）</li>
+    <li>髖→膝連線接近水平</li>
+    <li>肩-髖-膝與髖-膝-踝同時彎折</li>
+  </ol>
+  <p class="sub">坐、蹲過濾：肩膀沒有低於膝蓋、軀幹直立、髖部明顯離地時，視為坐著或蹲著，不算跌倒；剛急速倒下的人不過濾。</p>
+
+  <h3>兩段式警報（預設值，可在進階設定調整）</h3>
+  <div class="about-table">
+    <table>
+      <thead><tr><th>階段</th><th>進入條件</th><th>解除方式</th></tr></thead>
+      <tbody>
+        <tr><td>疑似跌倒</td><td>規則成立</td><td>規則不成立 0.6 秒</td></tr>
+        <tr><td>小聲提醒</td><td>疑似持續 1 秒（急速倒下 1/3 秒）</td><td>舉手、站起來、有人協助、按「已處理」</td></tr>
+        <tr><td>大聲警報</td><td>小聲提醒 5 秒沒有取消，或頭部先著地</td><td>站起來、有人協助、按「已處理」</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>準確度（初步評估）</h3>
+  <div class="about-table">
+    <table>
+      <thead><tr><th></th><th>改良前（居家）</th><th>改良後</th></tr></thead>
+      <tbody>
+        <tr><td>抓到的跌倒影片</td><td>46/54</td><td>47/54</td></tr>
+        <tr><td>影片誤報</td><td>7</td><td>2</td></tr>
+        <tr><td>照片標對倒地者</td><td>74/81</td><td>75/81</td></tr>
+        <tr><td>照片標錯人</td><td>9</td><td>1</td></tr>
+        <tr><td>平均警報時間</td><td>1.08 秒</td><td>1.17 秒</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="sub">用參考專案的 9 張跌倒照片與 6 支跌倒影片、9 個模型合計評估。樣本很少，只能看出趨勢，正式結論以實地錄影測試為準。</p>
+
+  <h3>影片評估</h3>
+  <p class="sub">載入影片時，影片暫停後依影片時間每秒分析 15 格，規則一成立就判定跌倒、記下第幾秒，不等兩段式警報的計時，播完停在最後一格。適合評估公開資料集裡只有 1～2 秒的短影片；可一次選多支，結果匯出 CSV。鏡頭監看仍用兩段式警報。</p>
+
+  <h3>限制</h3>
+  <p class="sub">這是專題示範系統，不能取代醫療或照護用的警報設備。鏡頭拍不到全身、多人重疊或光線太暗時，判斷會變差。</p>
+
+  <div class="dlg-actions"><button type="button" class="primary" id="btnAboutClose">關閉</button></div>
+</dialog>
+<noscript><p class="noscript">此網頁需要啟用 JavaScript。</p></noscript>
+</body>
+</html>

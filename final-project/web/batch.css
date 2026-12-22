@@ -1,0 +1,15 @@
+.bwrap { max-width: 960px; }
+.back { color: var(--accent); }
+.brow { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 8px 0; }
+.chk { display: inline-flex; gap: 6px; align-items: center; font-size: .85rem; color: var(--muted); }
+.models { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 6px 14px; margin: 6px 0 10px; }
+.models label { display: flex; gap: 8px; align-items: baseline; font-size: .9rem; }
+.models .sub { font-size: .75rem; }
+.bprog { height: 8px; border-radius: 4px; background: var(--bg); overflow: hidden; border: 1px solid var(--line); margin: 10px 0 6px; }
+.bprog span { display: block; height: 100%; width: 0; background: var(--accent); transition: width .2s linear; }
+.mono { font-family: var(--mono); }
+.bstage { position: relative; margin-top: 10px; max-width: 480px; aspect-ratio: 16 / 9; background: #000; border-radius: 8px; overflow: hidden; }
+.bstage video, .bstage canvas { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+.bstage[hidden] { display: none; }
+.blist { margin: 6px 0 0; padding-left: 20px; font-size: .82rem; color: var(--soft); }
+#statTable td, #statTable th { white-space: nowrap; }

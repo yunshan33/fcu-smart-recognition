@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>手勢姿勢偵測</title>
+<meta name="description" content="用瀏覽器即時偵測手部 21 個關節或全身 17 個關節（可切換 MediaPipe、MoveNet、YOLOv8、RTMO 模型），自動判斷手勢（比讚、YA、OK…）與姿勢（舉手、T 字、深蹲計數）。影像不會上傳，全部在你的裝置上運算。">
+<meta name="theme-color" content="#0f1417">
+<meta name="color-scheme" content="dark">
+<meta property="og:type" content="website">
+<meta property="og:title" content="手勢姿勢偵測">
+<meta property="og:description" content="即時手部／全身關節偵測與姿勢判斷，免安裝、影像不上傳。">
+<meta property="og:image" content="https://pose-detector-six.vercel.app/gesture/og.png">
+<meta property="og:url" content="https://pose-detector-six.vercel.app/gesture/">
+<link rel="canonical" href="https://pose-detector-six.vercel.app/gesture/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/icon-192.png">
+<link rel="manifest" href="/gesture/manifest.webmanifest">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="preconnect" href="https://storage.googleapis.com" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/vision_bundle.mjs" crossorigin>
+<link rel="modulepreload" href="/gesture/gestures.js">
+<link rel="modulepreload" href="/gesture/pose-models.js">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="/gesture/styles.css">
+<script type="module" src="/gesture/app.js"></script>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand">
+      <h1>手勢姿勢偵測<small>即時關節偵測與姿勢判斷・影像只在你的裝置上運算</small></h1>
+    </div>
+    <div class="controls">
+      <div class="seg" role="group" aria-label="偵測模式">
+        <button id="modeHand" type="button" aria-pressed="true">手部</button>
+        <button id="modePose" type="button" aria-pressed="false">全身</button>
+      </div>
+      <label class="selectbtn" id="modelWrap" hidden>模型<select id="modelSel" aria-label="全身偵測模型"></select></label>
+      <button id="btnCam" type="button" class="primary">開啟鏡頭</button>
+      <button id="btnFlip" type="button" hidden title="切換前後鏡頭">切換鏡頭</button>
+      <label class="filebtn">載入影片<input id="fileIn" type="file" accept="video/*"></label>
+      <button id="btnMirror" type="button" aria-pressed="true" title="左右鏡像顯示">鏡像</button>
+      <button id="btnStop" type="button" hidden>停止</button>
+    </div>
+  </header>
+
+  <main>
+    <div class="stage mirror" id="stage">
+      <video id="video" playsinline muted></video>
+      <canvas id="canvas" aria-hidden="true"></canvas>
+      <div class="badge" id="badge" hidden></div>
+      <div class="fps" id="fps" aria-hidden="true"></div>
+      <div class="empty" id="empty">
+        <strong>按「開啟鏡頭」開始</strong>
+        <span>或載入一段影片。第一次使用需下載模型（約 6–30 MB，依選擇的模型而定），之後會快取在瀏覽器中。</span>
+        <span id="status" role="status"></span>
+      </div>
+    </div>
+
+    <aside class="side">
+      <section class="card">
+        <h2>目前判斷</h2>
+        <div class="now" id="now" aria-live="polite">—</div>
+        <div class="sub" id="nowSub">尚未偵測到</div>
+        <div class="sub" id="modelInfo" hidden></div>
+        <div class="fingers" id="fingers" aria-label="手指狀態">
+          <div>拇指</div><div>食指</div><div>中指</div><div>無名指</div><div>小指</div>
+        </div>
+      </section>
+
+      <section class="card" id="poseCard" hidden>
+        <h2>深蹲計數</h2>
+        <div class="row">
+          <span class="counter" id="squatCount" aria-live="polite">0</span>
+          <button id="btnReset" type="button">歸零</button>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>關節數據</h2>
+        <div class="kv" id="kv"><span>等待偵測</span><span></span></div>
+      </section>
+
+      <section class="card">
+        <h2>判斷紀錄</h2>
+        <ol class="log" id="log"></ol>
+      </section>
+
+      <details class="card tune" id="tune">
+        <summary><h2>調整判斷條件</h2></summary>
+        <p class="sub">覺得不準時，對照上方「關節數據」的角度，調整下面的門檻。設定會記在這台裝置上。</p>
+        <div class="sliders" id="sliders"></div>
+        <button id="btnDefaults" type="button">恢復預設值</button>
+      </details>
+
+      <section class="card">
+        <h2>可判斷的姿勢</h2>
+        <ul class="rules" id="rules"></ul>
+      </section>
+    </aside>
+  </main>
+
+  <footer>手部使用 Google MediaPipe，全身可切換 MediaPipe、MoveNet、YOLOv8、RTMO 模型。所有影像都在瀏覽器內處理，不會上傳到任何伺服器。</footer>
+</div>
+<noscript><p class="noscript">此網頁需要啟用 JavaScript。</p></noscript>
+</body>
+</html>
