@@ -21,10 +21,10 @@
 
 | 類別 | 內容 | 重點成果 | 連結 |
 | --- | --- | --- | --- |
-| 作業 1 | CNN 參數調整（Fashion-MNIST） | Train Loss約 0.06 , Train Acc約 97.76% , Val Acc約93.05% | [homework/hw1-cnn-fashion-mnist](https://colab.research.google.com/drive/1eSE_nuRlo89kX4xNr5fGhJMlvoEArSm7#scrollTo=_aMk668PhhRt) |
-| 作業 2 | 工地安全檢查 CNN（安全帽辨識＋電子圍籬） | （填你的測試準確度） | [homework/hw2-construction-safety-cnn](homework/hw2-construction-safety-cnn) |
-| 練習 0921 | GPU 環境與 YOLO 物件偵測入門 | （填你的成果） | [practice/0921-gpu-yolo-intro](practice/0921-gpu-yolo-intro) |
-| 練習 1012 | 影像資料蒐集、標註與 YOLO 資料集 | （填你的成果） | [practice/1012-image-dataset-yolo](practice/1012-image-dataset-yolo) |
+| 作業 1 | CNN 參數調整（Fashion-MNIST） | Train Loss=0.0551 , Train Acc=97.92% , Val Acc=92.81% ；附課程教材 | [homework/hw1-cnn-fashion-mnist](homework/hw1-cnn-fashion-mnist) |
+| 作業 2 | 工地安全檢查 CNN（安全帽辨識＋電子圍籬） | Loss=0.0473 , Acc=98.76% ；附課程教材 | [homework/hw2-construction-safety-cnn](homework/hw2-construction-safety-cnn) |
+| 練習 0921 | GPU 環境與 YOLO 物件偵測入門 | Colab T4 跑 YOLO 偵測、OpenCV 影像處理；附課程教材 | [practice/0921-gpu-yolo-intro](practice/0921-gpu-yolo-intro) |
+| 練習 1012 | 影像資料蒐集、標註與 YOLO 資料集 | 自建 coffee_mug 資料集（YOLO 格式）；附課程教材 | [practice/1012-image-dataset-yolo](practice/1012-image-dataset-yolo) |
 | 期末專題 | 跌倒偵測識別（瀏覽器端姿勢估計） | 9 種模型 × 2,017 部影片評估，F1 最高 77.76% | [final-project](final-project) |
 
 ## 期末專題：跌倒偵測識別
