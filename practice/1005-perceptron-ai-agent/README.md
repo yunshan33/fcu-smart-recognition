@@ -2,17 +2,16 @@
 
 `perceptron_training.py`、`perceptron_inference.py`：以二維感知器（Perceptron）示範模型訓練、權重／偏差更新與推論視覺化，並結合課堂簡報「影像辨識心得」與演講教材「從影像辨識到 AI Agent」，理解模型訓練到實際部署的工程觀念。
 
-## 課程與作業檔案（[雲端硬碟](https://drive.google.com/drive/folders/1Mhb-fRHpX8SJ0_rn4ykkLp_UxvXWIShe)）
+## 課程與作業檔案（[雲端硬碟](https://drive.google.com/drive/folders/1REFjEYWZYM8cW8duFm1l79vsg2261gVs)）
 
-| 檔案 | 說明 |
-| --- | --- |
-| `perceptron_training.py` | 感知器訓練腳本（含 `LEARNING_RATE`、`MAX_EPOCHS`、`LOSS_THRESHOLD`、`PATIENCE`、最佳模型儲存與動畫紀錄） |
-| `perceptron_inference.py` | 感知器推論腳本（載入 `perceptron_model.pkl`、計算 `z = w·x + b`、繪製決策邊界與輸入點標註） |
-| `可以跑得/perceptron_training.py` | 可正常收斂更新權重與偏差的訓練版本（含提前停止與 `STOP CONDITION #2` 還原最佳模型） |
-| `可以跑得/perceptron_inference.py` | 對應可跑版本的推論腳本 |
-| `影像辨識心得` | 課堂心得簡報：可變電阻類比 `w, b`、Anaconda 環境、訓練／推論截圖、CNN 架構與錯誤成本 |
-| `影像辨識到AI_Agent.pdf` | 演講教材（蘇俊瑋）：AI 看見世界、CNN 到現代辨識、AI 為什麼犯錯、Model → Product 部署與等價性驗證 |
-| `dataset/` | 自建資料集的 `data.yaml`、標註與來源清單 |
+| 檔案名稱 | 類型 | 內容說明 |
+| --- | --- | --- |
+| `perceptron_training.py` | Python 腳本 | 感知器訓練腳本（含 `LEARNING_RATE`、`MAX_EPOCHS`、`LOSS_THRESHOLD`、`PATIENCE`、最佳模型儲存與動畫紀錄） |
+| `perceptron_inference.py` | Python 腳本 | 感知器推論腳本（載入 `perceptron_model.pkl`、計算 `z = w·x + b`、繪製決策邊界與輸入點標註） |
+| `可以跑得/perceptron_training.py` | Python 腳本 | 可正常收斂更新權重與偏差的訓練版本（含提前停止與 `STOP CONDITION #2` 還原最佳模型） |
+| `可以跑得/perceptron_inference.py` | Python 腳本 | 對應可跑版本的推論腳本 |
+| `影像辨識心得` | 課程紀錄簡報（24 頁） | 可變電阻類比 `w, b`、Anaconda 環境、訓練／推論截圖、CNN 架構與錯誤成本 |
+| `影像辨識到AI_Agent.pdf` | 課程教材（蘇俊瑋） | AI 看見世界、CNN 到現代辨識、AI 為什麼犯錯、Model → Product 部署與等價性驗證 |
 
 ## 本週學習重點
 
