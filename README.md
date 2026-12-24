@@ -35,7 +35,7 @@
 | 練習 1012 | 影像資料蒐集與標註實務 | 爬蟲批次下載、MD5 去重、YOLO 格式轉換與資料增強（Albumentations）及 `data.yaml` 封裝；附課程教材 | [practice/1012-image-dataset-yolo](practice/1012-image-dataset-yolo) |
 | 作業一 1019 | CNN 參數調整（Fashion-MNIST）| Train Loss=0.0551 , Train Acc=97.92% , Val Acc=92.81% ；含 Colab 操作手冊、驗證截圖與混淆矩陣；附課程教材 | [homework/hw1-cnn-fashion-mnist](homework/hw1-cnn-fashion-mnist) |
 | 作業二 1102 | 工地安全檢查 CNN（安全帽辨識＋電子圍籬）| Loss=0.0473 , Acc=98.76% ；ResNet-18 遷移學習微調（11.18M 參數）、1,416 張圖安全帽辨識與電子圍籬警報；附課程教材 | [homework/hw2-construction-safety-cnn](homework/hw2-construction-safety-cnn) |
-| 練習 1116 | MATLAB Onramp 基礎訓練與課程實作 | 完成 MATLAB Onramp 認證（100% 完課證書）；附實作壓縮檔與照片 | [practice/1116-matlab-onramp](practice/1116-matlab-onramp) |
+| 練習 1116 | 相機校正 | 完成 MATLAB Onramp 證書、使用黑白方格校正相機；附實作壓縮檔與照片 | [practice/1116-matlab-onramp](practice/1116-matlab-onramp) |
 | 練習 1123 | Compute Fundamental Matrix、基礎矩陣、BRDF 與 3D 表面重建 | Fundamental Matrix、RANSAC、BRDF、月球隕石坑 SFS 3D 重建圖與作業 3 成果；附課程教材 | [practice/1123-sfs-3d-reconstruction](practice/1123-sfs-3d-reconstruction) |
 | 練習 1130 | 3D Structure from 2D Motion 、2D 運動估計 3D 結構（SfM / 視覺里程計）| 相機標定、單目視覺里程計（Visual Odometry）與 SIFT / SfM 多視角重建；附課程教材 | [practice/1130-3d-structure-from-motion](practice/1130-3d-structure-from-motion) |
 | 練習 1207 | 影像定位（子題四智慧辨識自駕車定位教材） | GNSS/INS/UWB 定位概述、MATLAB 相機工具箱安裝與影像拼接；附課程教材 | [practice/1207-vehicle-localization-stitching](practice/1207-vehicle-localization-stitching) |
