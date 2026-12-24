@@ -68,7 +68,7 @@ pet_results[0].save(filename="assets/0921-cat-dog-1.png")
 pet_results[1].save(filename="assets/0921-cat-dog-2.png")
 ```
 
-- 人臉辨識：`![人臉辨識](assets/0921-face.png)` <!-- 放簡報人臉辨識截圖 -->
+- 人臉辨識：`![人臉辨識](assets/0921-face.png)` <0921-01>
 - 貓狗辨識（1）：`![貓狗辨識 1](assets/0921-cat-dog-1.png)` <!-- 放簡報第一張貓狗辨識截圖 -->
 - 貓狗辨識（2）：`![貓狗辨識 2](assets/0921-cat-dog-2.png)` <!-- 放簡報第二張貓狗辨識截圖 -->
 
