@@ -9,7 +9,7 @@
 | `GPU.ipynb` | Colab Notebook | 在 Colab 確認 GPU 型號、測試 CUDA 環境與執行 YOLO 物件偵測 |
 | `hw1.ipynb` | Colab Notebook | 本週實作與延伸練習筆記本 |
 | `1151智慧辨識檢測與應用 第三週作業` | 課程紀錄簡報（26 頁） | 雲端與本地端環境建置、人臉／貓狗辨識、OpenCV 應用與語意分割回家作業 |
-| `0921_GPU_applications.pptx` | 課程教材（林峰正） | CUDA / cuDNN 原理、PyTorch GPU 虛擬環境建置與 YOLO-World 預測 |
+| `0921_GPU_applications.pptx` | 老師筆記範例 | CUDA / cuDNN 原理、PyTorch GPU 虛擬環境建置與 YOLO-World 預測 |
 | `AI影像辨識_50分鐘_手把手.pptx` | 課程教材 | Colab GPU 開關、Python 基礎回顧、影像陣列概念、OpenCV 與 CNN 流程 |
 | `OpenCV 影像處理入門｜兩小時實作課.pptx` | 課程教材 | OpenCV 本機／Colab 雙軌環境、BGR 陷阱、色彩空間、濾波、形態學與輪廓 |
 
