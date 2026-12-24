@@ -68,9 +68,9 @@ pet_results[0].save(filename="assets/0921-cat-dog-1.png")
 pet_results[1].save(filename="assets/0921-cat-dog-2.png")
 ```
 
-- 人臉辨識：`![人臉辨識](assets/0921-face.png)` <0921-01.png>
-- 貓狗辨識（1）：`![貓狗辨識 1](assets/0921-cat-dog-1.png)` <0921-02.png>
-- 貓狗辨識（2）：`![貓狗辨識 2](assets/0921-cat-dog-2.png)` <0921-03.png>
+- 人臉辨識：![人臉辨識](assets/0921-01.png) <0921-01.png>
+- 貓狗辨識（1）：![貓狗辨識 1](assets/0921-02.png) <0921-02.png>
+- 貓狗辨識（2）：![貓狗辨識 2](assets/0921-03.png) <0921-03.png>
 
 ### 5. 實作二：OpenCV 影像處理與 BGR 轉換（對應簡報 Slide 19–23）
 
