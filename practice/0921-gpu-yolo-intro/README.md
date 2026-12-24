@@ -51,7 +51,7 @@
 
 ## 課堂與作業實作紀錄
 
-### 4. 實作一：人臉與貓狗辨識
+### 實作一：人臉與貓狗辨識
 
 ```python
 from ultralytics import YOLOWorld
@@ -81,7 +81,7 @@ pet_results[1].save(filename="assets/0921-cat-dog-2.png")
 
 ![貓狗辨識 2](photo/0921-03.png)
 
-### 5. 實作二：OpenCV 影像處理與 BGR 轉換
+### 實作二：OpenCV 影像處理與 BGR 轉換
 
 ```python
 import cv2
@@ -111,56 +111,65 @@ cv2.imwrite("assets/0921-opencv-edges.png", edges)
 
 ![OpenCV 邊緣偵測對照](photo/0921-06.png)
 
-### 6. 延伸作業：語意分割
+### 延伸作業：語意分割
 
 ```python
-from ultralytics import YOLO
-
-seg_model = YOLO("yolov8n-seg.pt")
-seg_results = seg_model.predict("scene.jpg")
-seg_results[0].save(filename="assets/0921-seg-1.png")
-```
-
-### 6. 延伸作業：語意分割
-
-```python
-import os
-import cv2
+import torch
+import torchvision.transforms as T
+from torchvision.models.segmentation import deeplabv3_resnet101, DeepLabV3_ResNet101_Weights
+from PIL import Image
+import matplotlib.pyplot as plt
 import numpy as np
-from ultralytics import YOLO
 
-os.makedirs("assets", exist_ok=True)
+# 1. 檢查並使用 GPU
+device = torch.device('cuda' if torch.cuda.is_available() else 'cpu')
 
-# 1. 載入語意／實例分割模型並推論
-seg_model = YOLO("yolov8n-seg.pt")
-image_path = "scene.jpg"
-results = seg_model.predict(source=image_path, conf=0.25)
+# 2. 載入模型與權重（含 21 個 PASCAL VOC 類別名稱）
+weights = DeepLabV3_ResNet101_Weights.DEFAULT
+model = deeplabv3_resnet101(weights=weights).to(device).eval()
 
-# 2. 儲存模型內建繪製結果（對應簡報 Slide 24）
-results[0].save(filename="assets/0921-seg-1.png")
+# 取得 21 個類別名稱（如 'background', 'train', 'person', 'pottedplant' 等）
+categories = weights.meta["categories"]
 
-# 3. 取出像素級遮罩（Mask）並疊加到原圖（對應簡報 Slide 25–26）
-orig = cv2.imread(image_path)
-if orig is None:
-    raise FileNotFoundError(f"找不到圖片：{image_path}")
+# 3. 讀取並預處理圖片
+img_path = '123.jpg'
+img = Image.open(img_path).convert('RGB')
+preprocess = weights.transforms()
+input_tensor = preprocess(img).unsqueeze(0).to(device)
 
-overlay = orig.copy()
-if results[0].masks is not None:
-    masks = results[0].masks.data.cpu().numpy()  # shape: (N, H_mask, W_mask)
-    h, w = orig.shape[:2]
-    rng = np.random.default_rng(42)
+# 4. 使用 GPU 進行語意分割推論
+with torch.no_grad():
+    output = model(input_tensor)['out'][0]
+output_predictions = output.argmax(0).byte().cpu().numpy()
 
-    for mask in masks:
-        mask_resized = cv2.resize(mask, (w, h), interpolation=cv2.INTER_NEAREST) > 0.5
-        color = rng.integers(60, 255, size=3, dtype=np.uint8)
-        overlay[mask_resized] = (0.55 * overlay[mask_resized] + 0.45 * color).astype(np.uint8)
+# 5. 找出這張圖片裡面出現了哪些類別
+unique_classes = np.unique(output_predictions)
+print("【這張圖片中偵測到的類別】:")
+for idx in unique_classes:
+    print(f"- 類別 ID {idx}: {categories[idx]}")
 
-cv2.imwrite("assets/0921-seg-2.png", overlay)
+# 6. 繪製結果與類別圖例（Legend）
+plt.figure(figsize=(16, 8))
 
-# 4. 併排輸出「原圖 | 分割疊加」對照圖
-comparison = np.hstack([orig, overlay])
-cv2.imwrite("assets/0921-seg-3.png", comparison)
+plt.subplot(1, 2, 1)
+plt.imshow(img)
+plt.title("Original Image")
+plt.axis('off')
+
+# 繪製遮罩並取得 Colorbar 對照
+plt.subplot(1, 2, 2)
+im = plt.imshow(output_predictions, cmap='tab20', vmin=0, vmax=20)
+plt.title("Semantic Segmentation with Class Labels")
+plt.axis('off')
+
+# 加入色彩與類別名稱對照條
+cbar = plt.colorbar(im, ticks=range(21), fraction=0.046, pad=0.04)
+cbar.ax.set_yticklabels(categories)
+
+plt.tight_layout()
+plt.show()
 ```
+
 - 語意分割成果圖：
 
 ![語意分割](photo/0921-07.png)
