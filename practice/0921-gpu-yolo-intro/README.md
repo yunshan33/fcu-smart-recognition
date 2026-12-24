@@ -69,11 +69,11 @@ pet_results[1].save(filename="assets/0921-cat-dog-2.png")
 ```
 
 - 人臉辨識：
-- ![人臉辨識](photo/0921-01.png)
+ ![人臉辨識](photo/0921-01.png)
 - 貓狗辨識（1）：
-- ![貓狗辨識 1](photo/0921-02.png)
+ ![貓狗辨識 1](photo/0921-02.png)
 - 貓狗辨識（2）：
-- ![貓狗辨識 2](photo/0921-03.png)
+ ![貓狗辨識 2](photo/0921-03.png)
 
 ### 5. 實作二：OpenCV 影像處理與 BGR 轉換
 
@@ -93,11 +93,11 @@ cv2.imwrite("assets/0921-opencv-edges.png", edges)
 ```
 
 - 尺寸調整：
-- ![OpenCV 尺寸調整](photo/0921-04.png)
+ ![OpenCV 尺寸調整](photo/0921-04.png)
 - 翻轉：
-- ![OpenCV 翻轉](photo/0921-05.png)
+ ![OpenCV 翻轉](photo/0921-05.png)
 - 邊緣偵測對照：
-- ![OpenCV 邊緣偵測對照](photo/0921-06.png)
+ ![OpenCV 邊緣偵測對照](photo/0921-06.png)
 
 ### 6. 延伸作業：語意分割與 `hw1.ipynb` 整理（對應簡報 Slide 24–26）
 
@@ -109,7 +109,47 @@ seg_results = seg_model.predict("scene.jpg")
 seg_results[0].save(filename="assets/0921-seg-1.png")
 ```
 
-- 語意分割（1）：`![語意分割 1](assets/0921-seg-1.png)` <!-- 放簡報 Slide 24 截圖 -->
-- 語意分割（2）：`![語意分割 2](assets/0921-seg-2.png)` <!-- 放簡報 Slide 25 截圖 -->
-- 語意分割（3）：`![語意分割 3](assets/0921-seg-3.png)` <!-- 放簡報 Slide 26 截圖 -->
+### 6. 延伸作業：語意分割
+
+```python
+import os
+import cv2
+import numpy as np
+from ultralytics import YOLO
+
+os.makedirs("assets", exist_ok=True)
+
+# 1. 載入語意／實例分割模型並推論
+seg_model = YOLO("yolov8n-seg.pt")
+image_path = "scene.jpg"
+results = seg_model.predict(source=image_path, conf=0.25)
+
+# 2. 儲存模型內建繪製結果（對應簡報 Slide 24）
+results[0].save(filename="assets/0921-seg-1.png")
+
+# 3. 取出像素級遮罩（Mask）並疊加到原圖（對應簡報 Slide 25–26）
+orig = cv2.imread(image_path)
+if orig is None:
+    raise FileNotFoundError(f"找不到圖片：{image_path}")
+
+overlay = orig.copy()
+if results[0].masks is not None:
+    masks = results[0].masks.data.cpu().numpy()  # shape: (N, H_mask, W_mask)
+    h, w = orig.shape[:2]
+    rng = np.random.default_rng(42)
+
+    for mask in masks:
+        mask_resized = cv2.resize(mask, (w, h), interpolation=cv2.INTER_NEAREST) > 0.5
+        color = rng.integers(60, 255, size=3, dtype=np.uint8)
+        overlay[mask_resized] = (0.55 * overlay[mask_resized] + 0.45 * color).astype(np.uint8)
+
+cv2.imwrite("assets/0921-seg-2.png", overlay)
+
+# 4. 併排輸出「原圖 | 分割疊加」對照圖
+comparison = np.hstack([orig, overlay])
+cv2.imwrite("assets/0921-seg-3.png", comparison)
+```
+-語意分割成果圖：
+  ![語意分割 1](photo/0921-07.png)
+
 - `hw1.ipynb` 結果：`![hw1 結果](assets/0921-hw1.png)` <!-- 放 hw1.ipynb 輸出截圖 -->
