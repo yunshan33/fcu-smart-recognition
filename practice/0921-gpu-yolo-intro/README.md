@@ -2,7 +2,7 @@
 
 `GPU.ipynb`、`hw1.ipynb`：在 Google Colab 與本地端建立 GPU 執行環境，透過 YOLO-World 進行物件偵測、使用 OpenCV 進行影像前處理與操作，並延伸實作語意分割。
 
-## 課程與作業檔案
+## 課程與作業檔案 (雲端硬碟：[0921上課資料](https://drive.google.com/drive/folders/1JcAqQyjEeI0pE0xdZUDAnX4JKbndUJij))
 
 | 檔案名稱 | 類型 | 內容說明 |
 | --- | --- | --- |
@@ -161,6 +161,6 @@ cv2.imwrite("assets/0921-seg-2.png", overlay)
 comparison = np.hstack([orig, overlay])
 cv2.imwrite("assets/0921-seg-3.png", comparison)
 ```
--語意分割成果圖：
+- 語意分割成果圖：
 
 ![語意分割](photo/0921-07.png)
