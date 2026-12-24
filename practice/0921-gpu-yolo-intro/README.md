@@ -70,8 +70,11 @@ pet_results[1].save(filename="assets/0921-cat-dog-2.png")
 
 - 人臉辨識：
  ![人臉辨識](photo/0921-01.png)
+
 - 貓狗辨識（1）：
  ![貓狗辨識 1](photo/0921-02.png)
+
+
 - 貓狗辨識（2）：
  ![貓狗辨識 2](photo/0921-03.png)
 
@@ -94,12 +97,15 @@ cv2.imwrite("assets/0921-opencv-edges.png", edges)
 
 - 尺寸調整：
  ![OpenCV 尺寸調整](photo/0921-04.png)
+
 - 翻轉：
  ![OpenCV 翻轉](photo/0921-05.png)
+
+
 - 邊緣偵測對照：
  ![OpenCV 邊緣偵測對照](photo/0921-06.png)
 
-### 6. 延伸作業：語意分割與 `hw1.ipynb` 整理（對應簡報 Slide 24–26）
+### 6. 延伸作業：語意分割
 
 ```python
 from ultralytics import YOLO
@@ -151,5 +157,3 @@ cv2.imwrite("assets/0921-seg-3.png", comparison)
 ```
 -語意分割成果圖：
   ![語意分割 1](photo/0921-07.png)
-
-- `hw1.ipynb` 結果：`![hw1 結果](assets/0921-hw1.png)` <!-- 放 hw1.ipynb 輸出截圖 -->
