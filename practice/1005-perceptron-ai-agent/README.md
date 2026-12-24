@@ -2,7 +2,7 @@
 
 `perceptron_training.py`、`perceptron_inference.py`：以二維感知器（Perceptron）示範模型訓練、權重／偏差更新與推論視覺化，並結合課堂簡報「影像辨識心得」與演講教材「從影像辨識到 AI Agent」，理解模型訓練到實際部署的工程觀念。
 
-## 課程與作業檔案（[雲端硬碟](https://drive.google.com/drive/folders/1REFjEYWZYM8cW8duFm1l79vsg2261gVs)）
+## 課程與作業檔案 (雲端硬碟：[0921上課資料](https://drive.google.com/drive/folders/1REFjEYWZYM8cW8duFm1l79vsg2261gVs)）
 
 | 檔案名稱 | 類型 | 內容說明 |
 | --- | --- | --- |
