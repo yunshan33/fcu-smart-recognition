@@ -38,8 +38,8 @@
 | 練習 1116 | 相機校正 | 完成 MATLAB Onramp 證書、使用黑白方格校正相機；附實作壓縮檔與照片 | [practice/1116-matlab-onramp](practice/1116-matlab-onramp) |
 | 練習 1123 | Compute Fundamental Matrix、基礎矩陣、BRDF 與 3D 表面重建 | Fundamental Matrix、RANSAC、BRDF、月球隕石坑 SFS 3D 重建圖與作業 3 成果；附課程教材 | [practice/1123-sfs-3d-reconstruction](practice/1123-sfs-3d-reconstruction) |
 | 練習 1130 | 3D Structure from 2D Motion 、2D 運動估計 3D 結構（SfM / 視覺里程計）| 相機標定、單目視覺里程計（Visual Odometry）與 SIFT / SfM 多視角重建；附課程教材 | [practice/1130-3d-structure-from-motion](practice/1130-3d-structure-from-motion) |
-| 練習 1207 | 影像定位-自駕車定位 | GNSS/INS/UWB 定位概述、MATLAB 相機工具箱安裝與影像拼接；附課程教材 | [practice/1207-vehicle-localization-stitching](practice/1207-vehicle-localization-stitching) |
-| 練習 1214 | 智慧辨識 UAV 定位教材 | SuperGlue 特徵匹配、無 GPS 視覺定位（PnP）與 WGS84/TWD97 座標轉換實作；附課程教材 | [practice/1214-uav-pnp-localization](practice/1214-uav-pnp-localization) |
+| 練習 1207 | 車輛定位系統與 MATLAB 影像拼接 | GNSS/INS/UWB 定位概述、MATLAB 相機工具箱安裝與影像拼接；附課程教材 | [practice/1207-vehicle-localization-stitching](practice/1207-vehicle-localization-stitching) |
+| 練習 1214 | 無 GPS 視覺定位（PnP / SuperGlue）與座標轉換 | SuperGlue 特徵匹配、無 GPS 視覺定位（PnP）與 WGS84/TWD97 座標轉換實作；附課程教材 | [practice/1214-uav-pnp-localization](practice/1214-uav-pnp-localization) |
 | 期末專題 | 跌倒偵測識別（瀏覽器端姿勢估計） | 9 種模型 × 2,017 部影片評估，F1 最高 77.76% | [final-project](final-project) |
 
 
