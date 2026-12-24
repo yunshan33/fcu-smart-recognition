@@ -83,21 +83,6 @@ pet_results[1].save(filename="assets/0921-cat-dog-2.png")
 
 ### 實作二：OpenCV 影像處理與 BGR 轉換
 
-```python
-import cv2
-
-img = cv2.imread("sample.jpg")
-if img is None:
-    raise FileNotFoundError("找不到圖片，請確認路徑")
-
-resized = cv2.resize(img, (640, 480))
-flipped = cv2.flip(resized, 1)  # 1: 左右翻轉
-gray = cv2.cvtColor(flipped, cv2.COLOR_BGR2GRAY)
-edges = cv2.Canny(gray, 100, 200)
-
-cv2.imwrite("assets/0921-opencv-edges.png", edges)
-```
-
 - 尺寸調整：
 
 ![OpenCV 尺寸調整](photo/0921-04.png)
