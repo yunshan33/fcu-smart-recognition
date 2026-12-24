@@ -32,7 +32,7 @@
 | --- | --- | --- | --- |
 | 練習 0921 | GPU 環境與 YOLO 物件偵測入門 | Colab T4 跑 YOLO 偵測、OpenCV 影像處理；附課程教材 | [practice/0921-gpu-yolo-intro](practice/0921-gpu-yolo-intro) |
 | 練習 1005 | 從影像辨識到 AI Agent | Perceptron 訓練／推論腳本實作、影像辨識心得簡報；附課程教材 | [practice/1005-perceptron-ai-agent](practice/1005-perceptron-ai-agent) |
-| 練習 1012 | 影像資料蒐集與標註實務 | 爬蟲批次下載、MD5 去重、YOLO 格式轉換與資料增強（Albumentations）及 `data.yaml` 封裝；附兩份 Colab 實作與第六週作業簡報 | [practice/1012-image-dataset-yolo](practice/1012-image-dataset-yolo) |
+| 練習 1012 | 影像資料蒐集與標註實務 | 爬蟲批次下載、MD5 去重、YOLO 格式轉換與資料增強（Albumentations）及 `data.yaml` 封裝；附課程教材 | [practice/1012-image-dataset-yolo](practice/1012-image-dataset-yolo) |
 | 作業一 1019 | CNN 參數調整（Fashion-MNIST）| Train Loss=0.0551 , Train Acc=97.92% , Val Acc=92.81% ；含 Colab 操作手冊、Epoch 5 Acc=96.60% 驗證截圖與混淆矩陣；附課程教材 | [homework/hw1-cnn-fashion-mnist](homework/hw1-cnn-fashion-mnist) |
 | 作業二 1102 | 工地安全檢查 CNN（安全帽辨識＋電子圍籬）| Loss=0.0473 , Acc=98.76% ；ResNet-18 遷移學習微調（11.18M 參數）、1,416 張圖安全帽辨識與電子圍籬警報；附課程教材 | [homework/hw2-construction-safety-cnn](homework/hw2-construction-safety-cnn) |
 | 練習 1116 | MATLAB Onramp 基礎訓練與課程實作 | 完成 MATLAB Onramp 認證（100% 完課證書）；附實作壓縮檔與照片 | [practice/1116-matlab-onramp](practice/1116-matlab-onramp) |
