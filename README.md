@@ -21,7 +21,7 @@
 
 | 類別 | 內容 | 重點成果 | 連結 |
 | --- | --- | --- | --- |
-| 作業 1 | CNN 參數調整（Fashion-MNIST） | （填你的測試準確度） | [homework/hw1-cnn-fashion-mnist](homework/hw1-cnn-fashion-mnist) |
+| 作業 1 | CNN 參數調整（Fashion-MNIST） | Train Loss約 0.06 , Train Acc約 97.76% , Val Acc約93.05% | [homework/hw1-cnn-fashion-mnist](https://colab.research.google.com/drive/1eSE_nuRlo89kX4xNr5fGhJMlvoEArSm7#scrollTo=_aMk668PhhRt) |
 | 作業 2 | 工地安全檢查 CNN（安全帽辨識＋電子圍籬） | （填你的測試準確度） | [homework/hw2-construction-safety-cnn](homework/hw2-construction-safety-cnn) |
 | 練習 0921 | GPU 環境與 YOLO 物件偵測入門 | （填你的成果） | [practice/0921-gpu-yolo-intro](practice/0921-gpu-yolo-intro) |
 | 練習 1012 | 影像資料蒐集、標註與 YOLO 資料集 | （填你的成果） | [practice/1012-image-dataset-yolo](practice/1012-image-dataset-yolo) |
