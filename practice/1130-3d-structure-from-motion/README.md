@@ -2,7 +2,7 @@
 
 `第三週3D Structure from 2D Motion.pdf`：整理 11/30 雲端課堂教材與實作脈絡，涵蓋 2D 座標轉換雅可比矩陣、相機姿態估計、棋盤格標定、SIFT 特徵匹配與單目視覺里程計（Monocular Visual Odometry）。
 
-## 課程與作業檔案（[雲端硬碟](https://drive.google.com/drive/folders/1mcNRyNZvGZEP9dIVskq9eLXw7CWmUpUA)）
+## 課程與作業檔案（雲端硬碟：[1130上課資料](https://drive.google.com/drive/folders/1mcNRyNZvGZEP9dIVskq9eLXw7CWmUpUA)）
 
 | 檔案名稱 | 類型 | 內容說明 |
 | --- | --- | --- |
