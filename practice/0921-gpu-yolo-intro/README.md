@@ -51,23 +51,6 @@
 
 ## 課堂與作業實作紀錄
 
-### 實作一：人臉與貓狗辨識
-
-```python
-from ultralytics import YOLOWorld
-
-model = YOLOWorld("yolov8s-world.pt")
-
-# 人臉辨識
-face_results = model.predict("face.jpg")
-face_results[0].save(filename="assets/0921-face.png")
-
-# 貓狗辨識
-pet_results = model.predict(["cat.jpg", "dog.jpg"])
-pet_results[0].save(filename="assets/0921-cat-dog-1.png")
-pet_results[1].save(filename="assets/0921-cat-dog-2.png")
-```
-
 - 人臉辨識：
 
 ![人臉辨識](photo/0921-01.png)
