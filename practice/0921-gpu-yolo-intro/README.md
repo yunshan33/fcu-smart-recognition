@@ -8,7 +8,7 @@
 | --- | --- | --- |
 | `GPU.ipynb` | Colab Notebook | 在 Colab 確認 GPU 型號、測試 CUDA 環境與執行 YOLO 物件偵測 |
 | `hw1.ipynb` | Colab Notebook | 本週實作與延伸練習筆記本 |
-| `1151智慧辨識檢測與應用 第三週作業` | 課程紀錄簡報| 雲端與本地端環境建置、人臉／貓狗辨識、OpenCV 應用與語意分割回家作業 |
+| `1151智慧辨識檢測與應用 第三週作業` | 課程紀錄簡報 | 雲端與本地端環境建置、人臉／貓狗辨識、OpenCV 應用與語意分割回家作業 |
 | `0921_GPU_applications.pptx` | 老師筆記範例 | CUDA / cuDNN 原理、PyTorch GPU 虛擬環境建置與 YOLO-World 預測 |
 | `AI影像辨識_50分鐘_手把手.pptx` | 課程教材 | Colab GPU 開關、Python 基礎回顧、影像陣列概念、OpenCV 與 CNN 流程 |
 | `OpenCV 影像處理入門｜兩小時實作課.pptx` | 課程教材 | OpenCV 本機／Colab 雙軌環境、BGR 陷阱、色彩空間、濾波、形態學與輪廓 |
@@ -24,7 +24,7 @@
     ```bash
     conda create -n AI_Yolo python=3.11
     conda activate AI_Yolo
-    pip install torch==2.7.1 torchvision==0.22.1 torchaudio==2.7.1 --index-url https://download.pytorch.org/whl/cu128
+    pip install torch==2.7.1 torchvision==0.22.1 torchaudio==2.7.1 --index-url [https://download.pytorch.org/whl/cu128](https://download.pytorch.org/whl/cu128)
     ```
 - 撰寫 `testGPU.py` 測試 CUDA 是否可用、偵測 GPU 數量與名稱，並建立 Tensor 移至 GPU 運算。
 
@@ -51,33 +51,16 @@
 
 ## 課堂與作業實作紀錄
 
-- 人臉辨識：
+### 實作一：人臉與貓狗辨識（因測試圖片取自網路，改以文字說明）
 
-![人臉辨識](photo/0921-01.png)
-
-- 貓狗辨識（1）：
-
-![貓狗辨識 1](photo/0921-02.png)
-
-
-- 貓狗辨識（2）：
-
-![貓狗辨識 2](photo/0921-03.png)
+- **人臉辨識**：透過 YOLO-World 載入測試圖片進行推論，成功框出畫面中的人臉位置並顯示類別與信心分數。
+- **貓狗辨識**：分別測試多張含貓、狗的網路圖片，驗證模型能正確區分不同目標類別並輸出對應的邊界框。
 
 ### 實作二：OpenCV 影像處理與 BGR 轉換
 
-- 尺寸調整：
-
-![OpenCV 尺寸調整](photo/0921-04.png)
-
-- 翻轉：
-
-![OpenCV 翻轉](photo/0921-05.png)
-
-
-- 邊緣偵測對照：
-
-![OpenCV 邊緣偵測對照](photo/0921-06.png)
+- **尺寸調整（Resize）**：使用 OpenCV 讀取影像並調整輸出解析度，確認縮放前後的維度變化。
+- **翻轉（Flip）**：測試水平／垂直翻轉操作，觀察影像陣列索引方向的改變。
+- **邊緣偵測對照（Canny）**：先轉為灰階影像再套用邊緣偵測，對照原圖與輪廓萃取結果，確認色彩空間（BGR 與 RGB）轉換是否正確。
 
 ### 延伸作業：語意分割
 
@@ -138,6 +121,4 @@ plt.tight_layout()
 plt.show()
 ```
 
-- 語意分割成果圖：
-
-![語意分割](photo/0921-07.png)
+- **語意分割成果說明**（因測試圖片取自網路，改以文字說明）：透過 `deeplabv3_resnet101` 載入預訓練權重（支援 21 個 PASCAL VOC 類別）於 GPU 上進行推論，輸出像素級類別預測遮罩並印出偵測到的類別 ID 與名稱，最後以 `matplotlib` 併排呈現「原圖」與「含 `tab20` 色彩對照條的語意分割結果」。
