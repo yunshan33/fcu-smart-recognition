@@ -6,9 +6,9 @@
 
 | 檔案名稱 | 類型 | 內容說明 |
 | --- | --- | --- |
-| `第二週Compute Fundamental Matrix.pdf` | 教材簡報 | 基礎矩陣估計、RANSAC 離群點剔除、CNN（ResNet-18）特徵匹配流程、BRDF 與 Shape from Shading 3D 重建講義 |
+| `第二週Compute Fundamental Matrix.pdf` | 教材簡報 | 基礎矩陣估計、RANSAC 離群點剔除、CNN（ResNet-18）特徵匹配流程、BRDF 與 SFS 3D 重建講義 |
 | `作業3.png` | 作業截圖 | 11/23 課堂作業 3 成果畫面 |
-| `簡妘珊_愛因斯坦.png` | 實作影像 | 愛因斯坦影像處理／辨識練習輸出（含學號與姓名標註，上傳前建議留意個資） |
+| `簡妘珊_愛因斯坦.png` | 實作影像 | 愛因斯坦影像處理／辨識練習輸出 |
 | `簡妘珊_月球表面.png` | 實作影像 | 月球隕石坑 3D Shape from Shading（SFS & Frankot-Chellappa DEM）重建結果（含法線場、等高線、剖面圖與 3D 模型） |
 
 ## 本週學習重點
